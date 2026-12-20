@@ -1,0 +1,20 @@
+---
+- name: demonstrate  debug module
+  hosts: localhost
+  become: true
+  become_user: root
+  remote_user: ansible 
+  vars:
+    class: Ansible 
+    class1: linux
+    class2: Python
+  tasks:
+    - name: create a 
+      ansible.builtin.debug:
+        #msg: "this is debugging"
+        msg: "{{class}} is my favourite subject and it is developed using {{class2}} for automation used for {{class1}}"
+      
+        
+
+
+...

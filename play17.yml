@@ -1,0 +1,28 @@
+---
+#Variables defined in the plabook called Play Variables. 
+- name: Demonstrate Netsted Dictionary Variables
+  hosts: locahost
+  gather_facts: false
+ #Below is the way to define play variables 
+  vars:
+   server:
+    hostname: appserver01
+   
+    network:
+     ip_address: 192.168.1.100
+     gateway: 192.168.1.1
+ 
+    storage:
+     disk: /dev/sdb
+     vg_name: datavg
+     lv_name: datalv
+
+   tasks:
+   - name: Display Server Information
+     ansible.builtin.debug:
+      msg:
+       - "Hostame: {{server.hostname}}"
+       - "IP: {{server.network.ip_address}}"
+       - "Gateway: {{server.network.gateway}}"
+       - "VG: {{server.storage.vg_name}}"
+...
