@@ -1,0 +1,11 @@
+---
+- name: demonstrate a variable 
+  hosts: localhost 
+  vars_files:
+    - vars/info.yml
+  tasks:
+    - name: print vars 
+      debug:
+        msg: "Variables are city: {{city}}, country: {{country}},state: {{state}}"
+
+...

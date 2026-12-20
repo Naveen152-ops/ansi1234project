@@ -1,0 +1,10 @@
+---
+- name: call the script from script module
+  hosts: sri
+  become: true
+  tasks:
+  - name: script module to execute on a remote server
+    script: /home/ansible/playbooks/myscript.sh
+...
+#please note that the script module copies alocal script file from the control node.
+#to remote host, then executes

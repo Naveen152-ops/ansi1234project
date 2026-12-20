@@ -1,0 +1,17 @@
+--- 
+- name: Demonstrate Task Vatiable 
+  hosts: localhost
+  gather_facts: false 
+  vars:
+    pkg: nfs-utils #play level scope variable 
+  tasks:
+    - name: Task1 
+      vars:    
+       pkg: httpd
+      ansible.builtin.debug:
+         msg:
+          - "Package is: {{pkg}}"
+    - name: Task2
+      ansible.builtin.debug:
+         msg:
+          - "Package is: {{pkg}}"

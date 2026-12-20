@@ -1,0 +1,22 @@
+---
+- name: play to demonstrate loop control structure in ansible
+  hosts: localhost
+  gather_facts: false
+
+  
+  tasks:
+  - name: print along with the indexes
+    ansible.builtin.debug:
+      msg: "Index {{index}}: {{item}}"
+    loop: 
+      - naveen
+      - abhishek
+      - naveen
+      - srikanth
+    loop_control:
+       index_var: index
+
+
+...
+
+# note that index start from zero

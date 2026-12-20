@@ -1,0 +1,24 @@
+---
+- name: Demonstrate the ansible_facts
+  hosts: sri 
+  become: true 
+  gather_facts: true 
+  tasks:
+  - name: display the ansible_facts info 
+    ansible.builtin.debug:
+      msg: 
+       - "Hostname: {{ansible_facts['hostname']}}"
+       - "Bios_Vendor: {{ansible_facts.bios_vendor}}"
+       - "Date_Time: {{ansible_facts['date_time']}}"
+       - "Date: {{ansible_facts['date_time']['date']}}"
+       - "BoardName: {{ansible_facts['board_name']}}"
+       - "Board_Vendor: {{ansible_facts['board_vendor']}}"
+       - "BOOT_IMAGE: {{ansible_facts['cmdline']['BOOT_IMAGE']}}"
+       - "SystemVendor: {{ansible_facts['system_vendor']}}"
+       - "System: {{ansible_facts['system']}}"
+       - "Python_Version: {{ansible_facts['python']}}"
+       - "product_name: {{ansible_facts['product_name']}}"
+       - "Python_Interpreter: {{ansible_facts['discovered_interpreter_python']}}"
+
+
+...

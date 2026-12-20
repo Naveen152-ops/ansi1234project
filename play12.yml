@@ -1,0 +1,16 @@
+---
+- name: demonstrate a lineinfile 
+  hosts: localhost 
+  become: true
+  become_user: root
+  remote_user: ansible
+  tasks:
+  - name: using lineinfile module 
+    ansible.builtin.lineinfile:
+        path: /home/ansible/names.txt
+        insertbefore: ^yuvaraj
+        line: "keerthi"
+        backup: yes 
+
+
+...

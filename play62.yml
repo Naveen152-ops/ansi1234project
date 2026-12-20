@@ -1,0 +1,17 @@
+---
+- name: Demonstrate  magic variable
+  hosts: db
+  tasks:
+  - name: print the hostgroup
+    ansible.builtin.debug:
+      var: groups
+  - name: print the host_names
+    ansible.builtin.debug:
+      var: group_names
+  - name: print the inventory_hostname
+    ansible.builtin.debug:
+      var: inventory_hostname
+  - name: print the magic variables
+    ansible.builtin.debug:
+      var: hostvars
+...

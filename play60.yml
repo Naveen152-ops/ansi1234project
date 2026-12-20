@@ -1,0 +1,13 @@
+---
+- name: call the script from the shell module
+  hosts: sri
+  become: true
+  tasks:
+  - name: push script to remote server
+    ansible.builtin.copy:
+      src: myscript.sh
+      dest: /tmp/myscript.sh
+      mode: '0555'
+  - name: shell module to execute a script
+    ansible.builtin.shell: /tmp/myscript.sh
+...

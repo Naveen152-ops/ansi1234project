@@ -1,0 +1,30 @@
+---
+- name: Read Variables from the keyword
+  hosts: localhost 
+  become: true
+  gather_facts: false
+  #vars:
+    #shell: /bin/bash
+  vars_prompt:
+    - name: uname 
+      prompt: "Enter the User Name"
+      private: false
+
+    - name: upass
+      prompt: "Enter the user's password"
+      private: true
+
+    - name: shell
+      prompt: "Enter the shell"
+      default: /bin/bash
+      private: false
+
+  tasks:
+    - name: Create a user
+      ansible.builtin.user:
+         name: "{{uname}}"
+         comment: "Created by Ansible"
+         shell: "{{shell}}"
+         password: "{{upass| password_hash('sha512')}}"
+
+...

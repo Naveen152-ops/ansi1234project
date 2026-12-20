@@ -1,0 +1,16 @@
+---
+- name: Demonstrate a shell module. This is used execute a shell command
+  hosts: localhost
+  become: true
+  tasks:
+  - name: Task to execute a shell command
+    ansible.builtin.shell: vgs
+    register: out
+  - name: print the output
+    ansible.builtin.debug:
+      msg: "{{out.stdout_lines}}"
+
+...
+
+#shell module runs commands via shell,by default /bin/sh.It supports pipe, redirects.we usually use shell module for commands needing shell 
+#features.running command using shell modules.

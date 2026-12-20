@@ -1,0 +1,12 @@
+---
+- name: play to demonstrate loop control structure in ansible
+  hosts: localhost
+
+  
+  tasks:
+  - name: Demonstrate loop
+    ansible.builtin.debug:
+      msg: "{{item}}"
+    loop: [santosh, srikanth, rahul]
+
+...

@@ -1,0 +1,27 @@
+---
+- name: configure rhel 9
+  hosts: all 
+  become: true 
+  gather_facts: true 
+
+  tasks:
+  - name: Install apache on rhel9
+    ansible.builtin.dnf:
+      name: httpd
+      state: present
+    when:
+     - ansible_facts['distribution'] == 'RedHat'
+     - ansible_facts['distribution_major_version'] == '9'
+...
+
+#Notice thet there are two conditions
+#when:
+#  - condition1
+#  - condition2
+#when multiple conditions are listed under when,Ansible treats them as a logical AND
+#the above equivalent to:
+#when: >
+#ansible_facts['distribution'] == ''RedHat'
+#ansible_facts['distribution_major_version'] == '9'
+#Note: > symbol is usually called Folder block scalaer.This Converts your multiple lines in to a single line separated by space.
+#keeping your playbook readable without breaking the jinja2 condition.

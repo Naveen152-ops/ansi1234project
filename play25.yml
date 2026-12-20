@@ -1,0 +1,19 @@
+---
+- name: Demonstrate a include_vars module 
+  hosts: localhost
+  connection: local 
+  gather_facts: false 
+  tasks:
+    - name: load variables
+      ansible.builtin.include_vars:
+         file: vars/variables.yml
+    - name: load username
+      ansible.builtin.debug:
+         msg: "Username: {{username}}"
+    - name: load Department 
+      ansible.builtin.debug:
+         msg: "Department: {{department}}"
+    - name: load Environment 
+      ansible.builtin.debug:
+         msg: "Environment: {{environ}}"
+...

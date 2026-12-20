@@ -1,0 +1,28 @@
+---
+- name: Task1- using file module 
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+    - name: create a empty file 
+      ansible.builtin.file:
+        path: /home/ansible/practice.txt
+        state: touch
+        mode: '0644'
+    - name: create a directory 
+      ansible.builtin.file:
+        path: /home/ansible/practicedir
+        state: directory
+        mode: '0755'
+    - name: create a hardlink to /etc/passwd
+      ansible.builtin.file:
+        src: /etc/passwd
+        dest: /tmp/passwd
+        state: hard 
+    - name: create a softlink
+      ansible.builtin.file:
+        src: /tmp/passwd
+        path: /home/ansible/practicedir
+        state: link
+
+...
