@@ -1,0 +1,21 @@
+---
+- name: demonstrate copy file from local server to remote server  
+  hosts: sri 
+  become: true 
+  vars:
+    fname: names.txt
+    dest_dir_name: /opt/ansible
+  tasks:
+  - name: create dir if it does not exist 
+    ansible.builtin.file:
+       path: "{{dest_dir_name}}"
+       state: directory
+       owner: root 
+       group: root 
+       mode: '0755' 
+  - name:  task to copy {{fname}} from local server {{ansible_hostname}}'s {{dest_dir_name}}
+    ansible.builtin.copy:
+       src: "{{fname}}"
+       dest: "{{dest_dir_name}}"
+       backup: true
+...

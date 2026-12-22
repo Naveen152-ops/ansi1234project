@@ -1,0 +1,25 @@
+---
+- name: Demonstrate a git module
+  hosts: localhost 
+  become: true 
+
+  tasks:
+  - name: clone apublic git repository
+    ansible.builtin.package:
+       name: git
+       state: present
+
+  - name: crete a directory
+    ansible.builtin.file:
+       path: /opt/ansible-examples
+       state: directory
+
+  - name: clone repository 
+    ansible.builtin.git:
+       repo: https://github.com/Naveen152-ops/ansi1234project.git
+       dest: /opt/ansible-examples
+       version: main  #branch, tag, or commit to check out.
+       #update: true #use thie for pull
+
+
+... 
