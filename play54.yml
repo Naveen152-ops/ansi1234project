@@ -1,0 +1,34 @@
+---
+- name: play to create a loop control with multiple users
+  hosts: all
+  become: true
+  remote_user: ansible
+  vars:
+    trainees:
+      - lidol
+      - larry1
+      - currly1
+  vars_prompt:
+      - name: passs
+        prompt: "Enter the password for users"
+        private: true
+  tasks:
+  - name: create a user with loop
+    ansible.builtin.user:
+       name: "{{username}}"
+       password: "{{passs | password_hash('sha512')}}"
+    loop: "{{trainees}}"
+    #pause: 2
+    loop_control:
+      loop_var: username
+      pause: 2
+...
+
+#loop_control allows you to customize loop behaviour
+#by default, ansible uses 'item'.you can change this using loop_var
+#in above play,username replaces the default 'item' variable
+#other useful options
+#loop_var: changes the loop variable name
+#index_var: stores the iteration index
+#label: customize displayed iteration labels
+#pause: Pause between iterations

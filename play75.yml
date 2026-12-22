@@ -1,0 +1,31 @@
+---
+- name: play to read a csv file 
+  hosts: localhost
+  become: true 
+  vars:
+    fname: /home/ansible/playbooks/user_list.csv
+  tasks:
+  - name: Task to read a csv file 
+    ansible.builtin.read_csv:
+      path: "{{fname}}"
+    register: res 
+  - name: Task to print registered variable res 
+    ansible.builtin.debug:
+      var: res.list
+  - name: create a group 
+    ansible.builtin.group:
+      name: "{{item.groups}}"
+      state: present
+    loop: "{{res.list}}"
+  - name: create a users 
+    ansible.builtin.user:
+      name: "{{item.name}}"
+      groups: "{{item.groups}}"
+      comment: "This is {{item.name}}"
+      uid: "{{item.uid}}"
+      password: "{{item.password | password_hash('sha512')}}"
+      update_password: on_create
+      append: true
+    loop: "{{res.list}}" 
+
+...

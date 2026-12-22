@@ -1,0 +1,20 @@
+--- 
+- name: hello 
+  hosts: db 
+  gather_facts: false 
+
+  tasks:
+  - name: check sshd is active 
+    ansible.builtin.command:
+      cmd: systemctl is-active sshd1
+    register: out 
+    ignore_errors: true 
+  - name: print the registered variable 
+    ansible.builtin.debug:
+       msg: "success"
+    when: out is succeeded
+  - name: print the registered variable 
+    ansible.builtin.debug:
+       msg: "Failed"
+    when: out is failed
+... 

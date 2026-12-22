@@ -1,0 +1,44 @@
+--- 
+- name: play to demonstrate synchronize
+  hosts: sri 
+  become: true 
+  vars:
+    dirs: /syncs
+  tasks:
+  - name: Test if rsync is installed or not 
+    ansible.builtin.command: which rsync 
+    register: out 
+    delegate_to: localhost
+    changed_when: false 
+    failed_when: false 
+
+  - name: Install rsync if it is not there
+    ansible.builtin.dnf:
+      name: rsync
+      state: present 
+    when: out.rc != 0
+    delegate_to: localhost
+  
+  - name: Test if rsync is installed or not 
+    ansible.builtin.command: which rsync 
+    register: out1 
+    changed_when: false 
+    failed_when: false 
+
+  - name: Install rsync if it is not there
+    ansible.builtin.dnf:
+      name: rsync
+      state: present 
+    when: out1.rc != 0
+      
+  - name: create a directory if not there 
+    ansible.builtin.file:
+      path: "{{dirs}}"
+      state: directory
+      mode: '0755' 
+  - name: Demonstrate Synchronize module 
+    ansible.builtin.synchronize:
+      src: /home/ansible/ansible_exam
+      dest: "{{dirs}}"
+      
+...

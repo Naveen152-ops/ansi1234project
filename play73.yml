@@ -1,0 +1,11 @@
+---
+- name: Demonstrate  ansible plug-in lookup
+  hosts: localhost
+  vars:
+    myoutput: "{{lookup('file','/etc/passwd')}}"
+  tasks:
+  - name: task to print the file content
+    ansible.builtin.debug:
+      var: myoutput
+      #msg: "{{myoutput}}"
+...

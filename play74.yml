@@ -1,0 +1,11 @@
+---
+- name: Demonstrate a reboot remote server 
+  hosts: sri 
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: Reboot remote servers
+    ansible.builtin.reboot:
+      connect_timeout: 60
+      msg: "Control node is attempting to reboot your server ... will be reboot now"
+...       

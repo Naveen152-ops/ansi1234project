@@ -1,0 +1,13 @@
+---
+- name: Play book to download file from the given URL using get_url module 
+  hosts: localhost
+  become: true
+  remote_user: ansible 
+  gather_facts: false 
+  tasks:
+  - name: download the kernel from repo url 
+    ansible.builtin.get_url:
+      url: https://vcenter.alclabs.in/index.html
+      dest: /var/tmp 
+      validate_certs: false 
+...

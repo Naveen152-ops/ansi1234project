@@ -1,0 +1,12 @@
+---
+- name: Demonstrate the ansible_facts
+  hosts: sri 
+  become: true 
+  gather_facts: true 
+  tasks:
+  - name: display the ansible_facts info 
+    ansible.builtin.debug:
+      msg: 
+        - "Ansible_local: {{ansible_facts['ansible_local']}}"
+
+...

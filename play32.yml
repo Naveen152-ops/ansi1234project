@@ -1,0 +1,25 @@
+---
+- name: Demonstrate the ansible_facts
+  hosts: sri 
+  become: true 
+  gather_facts: true 
+  tasks:
+  - name: display the ansible_facts info 
+    ansible.builtin.debug:
+      msg: 
+       - "virtualization_tech_guest: {{ansible_facts['virtualization_tech_guest']}}"
+       - "ssh_Key_Type: {{ansible_facts.ssh_host_key_rsa_public_keytype}}"
+       - "Processor: {{ansible_facts['processor']}}"
+       - "FQDN: {{ansible_facts['fqdn']}}"
+       - "kernel_version: {{ansible_facts['kernel_version']}}"
+       - "Macaddress: {{ansible_facts['ens192']['macaddress']}}"
+       - "Dns_NameServers: {{ansible_facts['dns']['nameservers']}}"
+       - "Dns_Search: {{ansible_facts['dns']['search']}}"
+       - "distribution_file_path: {{ansible_facts['distribution_file_path']}}"
+       - "distribution_release: {{ansible_facts['distribution_release']}}"
+       - "distribution_version: {{ansible_facts['distribution_version']}}"
+       - "Swap_memory: {{ansible_facts['memory_mb']['swap']}}"
+       - "Real_memory: {{ansible_facts['memory_mb']['real']}}"
+       - "cache: {{ansible_facts['memory_mb']['nocache']}}"
+
+...

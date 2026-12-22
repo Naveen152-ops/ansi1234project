@@ -1,0 +1,14 @@
+---
+- name: demonstrate archive 
+  hosts: sri 
+  become: true 
+  tasks:
+  - name: task to archive remote server /etc 
+    ansible.builtin.archive:
+      path: /etc 
+      dest: /tmp/etc_archivese.tar.gz
+      format: gz
+      owner: ansible
+      group: ansible
+      mode: 0600
+...

@@ -1,0 +1,11 @@
+---
+- name: demonstrate unarchive 
+  hosts: sri 
+  become: true 
+  tasks:
+  - name: task to unarchive remote server /etc 
+    ansible.builtin.unarchive: 
+      src: /tmp/etc_archivese.tar.gz
+      dest: /var/tmp
+      remote_src: true
+... 

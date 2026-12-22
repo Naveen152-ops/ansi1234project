@@ -1,0 +1,18 @@
+---
+- name: Demonstrate cron module to schedule a job
+  hosts: localhost
+  become: true 
+  tasks:
+  - name: configure cron job 
+    ansible.builtin.cron:
+      name: "My cron"
+      minute: "0" #Minutes ranges from 0 to 50
+      hour: "8,18,20" #8am, 6pm, 8pm; hours ranges from 0-23.
+      #ignoring daybof the week and week assumed as *
+      #weekday: "2" #tuesday
+      day: "1-5" #day of the month the job should run; in this example date is range from 1 to 5.
+      month: "1,3,4,6" #Month of the year; in this example jan, march, april and june.
+      job: "/usr/sbin/vgs > /tmp/vgs.out" #this  is path to program or script to run
+      state: absent # by default present 
+
+...

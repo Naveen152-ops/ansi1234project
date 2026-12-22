@@ -1,0 +1,33 @@
+---
+- name: play to demonstrate loop control structure in ansible
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - vars/users.yml
+    - vars/passwords.yml
+    
+  tasks:
+  - name: create users with loop structure
+    ansible.builtin.user:
+      name: "{{item.name}}"
+      comment: "{{item.gecos}}"
+      shell: "{{item.shell | default('/bin/bash')}}"
+      password: "{{ passes | password_hash('sha512') }}"
+      state: present
+    loop: "{{trainees}}"
+    when: item.status == 'active'
+  - name: create users with loop structure
+    ansible.builtin.user:
+      name: "{{item.name}}"
+      #comment: "{{item.gecos}}"
+      #shell: "{{item.shell | default('/bin/bash')}}"
+      #password: "{{ passes | password_hash('sha512') }}"
+      state: absent
+      remove: true 
+    loop: "{{trainees}}"
+    when: item.status == 'inactive'
+
+
+...

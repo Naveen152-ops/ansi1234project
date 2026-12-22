@@ -1,0 +1,14 @@
+--- 
+- name: Demonstrate of raw module 
+#used raw module to execute command.
+#used to execute command where there is no python installed
+#such as switches or routers etc.,
+  hosts: localhost 
+  gather_facts: false
+  become: true
+  tasks:
+  - name: execute command using raw module 
+    ansible.builtin.raw:
+       uptime > /tmp/u.out
+
+...
