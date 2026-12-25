@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for roles/service
+
+service_name1: nginx
+service_name2: firewalld
+add_port: 80

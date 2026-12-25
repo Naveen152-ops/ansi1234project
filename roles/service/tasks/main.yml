@@ -1,0 +1,41 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/service
+- name: check service is active or not
+  ansible.builtin.command:
+    cmd: "systemctl is-active {{ service_name1 }}"
+  register: op
+  changed_when: false
+  failed_when: false
+
+- name: Start_service
+  ansible.builtin.systemd_service:
+    name: "{{ service_name1 }}"
+    state: started
+    enabled: true
+  when: op.stdout != 'active'
+
+- name: check service is active or not
+  ansible.builtin.command:
+    cmd: "systemctl is-active {{ service_name2 }}"
+  register: op1
+  changed_when: false
+  failed_when: false
+
+- name: Start_services
+  ansible.builtin.systemd_service:
+    name: "{{ service_name2 }}"
+    state: started
+    enabled: true 
+  when: op1.stdout != 'active'
+
+
+- name: Add service to the {{ service_name2 }}
+  ansible.posix.firewalld:
+    port: "{{ add_port }}/tcp"
+    state: enabled
+    permanent: true
+    immediate: true
+
+
+
