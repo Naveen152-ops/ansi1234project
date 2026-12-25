@@ -1,6 +1,6 @@
 --
 - name: My First Playbook
-  hosts: localhost
+  hosts: [ santosh, sri ]
   become: true
   gather_facts: false
   tasks:
