@@ -4,8 +4,8 @@
   become: true
 
   roles:
-   #- nginx
-   #- softwaremanagement
-   #- user
-   #- lvm_management
+   - nginx
+   - softwaremanagement
+   - user
+   - lvm_management
    - service
