@@ -1,0 +1,16 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for roles/user
+group:
+  - saisantosh
+  - vikram
+
+users:
+  - santosh 
+  - tharun
+  - srikanth 
+  - vamsi 
+  - narendra
+  - rahul
+
+passes: abc@123

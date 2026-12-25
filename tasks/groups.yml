@@ -1,0 +1,11 @@
+---
+- name: create a group 
+  ansible.builtin.group:
+     name: "{{ item.name }}"
+     gid: "{{ item.gid }}"
+     state: present 
+  loop: "{{ rhel_groups }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+...

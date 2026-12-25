@@ -1,0 +1,30 @@
+---
+- name: Play to demonstrate debug 
+  hosts: localhost
+  become: true 
+  tasks:
+  - name: Debug module 
+    ansible.builtin.debug:
+      msg: "Did you changed"
+    changed_when: true  #this make change: true 
+    notify: one_more 
+  - name: Debug module 
+    ansible.builtin.debug:
+      msg: "Not sure if i am  changed??"
+    changed_when: true  #this make change: true 
+    notify: print_me
+  - name: Debug module 
+    ansible.builtin.debug:
+      msg: "once again?"
+    changed_when: true  #this make change: true 
+    notify: print_me
+    #This is second time you are notifying the print_me handler.
+    #Though you notify multiple times,it runs only once.
+  handlers:
+  - name: print_me 
+    ansible.builtin.debug:
+      msg: "I am in handler"
+  - name: one_more 
+    ansible.builtin.debug:
+      msg: "yes.. I am in handler"
+...

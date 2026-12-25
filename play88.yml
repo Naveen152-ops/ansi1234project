@@ -1,0 +1,28 @@
+---
+- name: Play to deminstrate handlers in ansible 
+  hosts: localhost
+  become: true 
+  tasks:
+   - name: Include vars 
+     ansible.builtin.include_vars:
+      file: vars/packages.yml
+   - name: include tasks 
+     ansible.builtin.dnf:
+        name: "{{pkg_name2}}"
+        state: present 
+     notify: start_nfs
+#Handler is processed with notify statement when change occurs in the task 
+#If no change occurs,handler will be ignored.i.e handler will not be notified
+#When you notify the same handler multiple times, it runs only once.
+#Handlers are invoked at the end of all tasks process.
+#they are processed in the same order they apper in the handler.
+   - name: print output 
+     ansible.builtin.debug:
+      msg: "hello world"
+  handlers:
+    - name: start_nfs
+      ansible.builtin.service:
+         name: "{{ser_name}}"
+         state: started
+... 
+    

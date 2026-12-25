@@ -1,14 +1,16 @@
 ---
 - name: My First Playbook
-  hosts: all
+  hosts: localhost
   become: true
   gather_facts: false
+  become_user: root
   tasks:
    - name: Create User 
      ansible.builtin.user:
-       name: alc-web123
-       password: '$6$as12256$Zi8YXfAyh1sMxfA2BQ6Jm1NrsZY8OU2IppvkHpT7Ie1ap4fCzYdn4zS7mrhytN3jeJxKNvT6jSCp3X7tscUG5.' 
+       name: alc-web1
+       password: '$6$as12256$Zi8YXfAyh1sMxfA2BQ6Jm1NrsZY8OU2IppvkHpT7Ie1ap4fCzYdn4zS7mrhytN3jeJxKNvT6jSCp3X7tscUG5.'
        comment: "This is service account for sap Admin"
        state: present
        #state: absent 
+
 ...

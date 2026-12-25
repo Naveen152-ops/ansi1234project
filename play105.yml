@@ -1,0 +1,6 @@
+---
+- name: demonstrate the ssh authorized keys 
+  hosts: localhost 
+  become: true 
+  gather_facts: false 
+  

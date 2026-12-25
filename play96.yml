@@ -1,0 +1,20 @@
+---
+- name: Demonstrate error  handling in ansible using block....rescue... always 
+  hosts: localhost
+  become: true 
+  tasks:
+  - block:
+     - name: Task to install a package 
+       ansible.builtin.dnf:
+          #name: nfs-utils
+          name: mariadb1
+          state: present
+    rescue: 
+      - name: Print rescue message 
+        ansible.builtin.debug:
+           msg: " i am in rescue"
+    always:
+      - name: print always block message 
+        ansible.builtin.debug:
+          msg: "I am in always"
+...

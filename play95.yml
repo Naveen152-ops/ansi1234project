@@ -1,0 +1,25 @@
+--- 
+- name: Demonstrate multiple plays 
+  hosts: sri 
+  become: true
+  remote_user: ansible  
+  tasks:
+  - name: install the package 
+    ansible.builtin.dnf:
+      name: samba
+      state: latest 
+#End of the play 
+- name:  Demonstrate multiple plays 
+  hosts: sri 
+  become: true
+  remote_user: ansible  
+  tasks:
+  - name: start the service 
+    ansible.builtin.systemd_service:
+        name: "{{item}}"
+        state: started
+        enabled: true
+    loop:
+     - smb
+     - nmb
+...

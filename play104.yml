@@ -1,0 +1,13 @@
+---
+- name: Demonstrate authorized_key module 
+  hosts: localhost 
+  become: true 
+
+  vars_files:
+     - vars/users.yml
+  tasks:
+  - name: Task to create user and add public vars/auth_key.yml
+    ansible.builtin.user:
+      name: "{{item.name}}"
+    loop: "{{uconfig}}"
+
