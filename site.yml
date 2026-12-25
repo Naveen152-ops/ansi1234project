@@ -1,0 +1,11 @@
+---
+- name: install nginx
+  hosts: sri
+  become: true
+
+  roles:
+   #- nginx
+   #- softwaremanagement
+   #- user
+   #- lvm_management
+   - service
