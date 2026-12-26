@@ -1,0 +1,15 @@
+---
+- name: cfg a /etc/exports
+  hosts: localhost
+  become: true
+  tasks:
+  - name: create a directory
+    ansible.builtin.file:
+      name: /nfscfg
+      state: directory
+      mode: '0755'
+  - name: insert into a file
+    ansible.builtin.lineinfile:
+      path: /etc/exports
+      line: "/nfscfg  192.168.1.33(rw,sync)"
+...

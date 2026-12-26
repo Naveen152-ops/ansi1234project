@@ -1,0 +1,11 @@
+---
+- name: start a service
+  hosts: localhost
+  become: true
+  tasks:
+  - name: start a service
+    ansible.builtin.service:
+      name: nfs-server
+      state: started
+      enabled: true
+...
