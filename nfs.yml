@@ -1,6 +1,6 @@
 ---
 - name: install nfs
-  hosts: localhost
+  hosts: sri
   become: true
   tasks: 
   - name: install a nfs-utils

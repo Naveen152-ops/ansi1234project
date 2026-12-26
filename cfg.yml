@@ -1,6 +1,6 @@
 ---
 - name: cfg a /etc/exports
-  hosts: localhost
+  hosts: sri
   become: true
   tasks:
   - name: create a directory

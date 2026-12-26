@@ -1,6 +1,6 @@
 ---
 - name: start a service
-  hosts: localhost
+  hosts: sri
   become: true
   tasks:
   - name: start a service
