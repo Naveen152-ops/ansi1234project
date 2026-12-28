@@ -7,5 +7,5 @@
    - nginx
    - softwaremanagement
    - user
-   - lvm_management
+#   - lvm_management
    - service
